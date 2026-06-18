@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <title>OM GYM | Best Premium Fitness Center & Training Club</title>
+    <meta name="description" content="Welcome to OM GYM. Join the premium fitness center with expert personal trainers, modern weight training, cardio, and yoga sessions. Start your transformation today!">
+    <meta name="keywords" content="Om Gym, Gym near me, Fitness Center, Personal Trainer, Weight Loss, Bodybuilding, Yoga, CrossFit">
+    <meta name="robots" content="index, follow">
+
+    <link rel="canonical" href="https://www.yourdomain.com/">
+
+    <meta property="og:title" content="OM GYM | Transform Your Life">
+    <meta property="og:description" content="Premium fitness equipment, certified trainers, and custom workout schedules at OM GYM.">
+    <meta property="og:url" content="https://www.yourdomain.com/">
+    <meta property="og:type" content="website">
+
+    <style>
+        /* CSS STYLES */
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background-color: #111;
+            color: #fff;
+            line-height: 1.6;
+        }
+
+        /* Header & Navigation */
+        header {
+            background-color: #000;
+            padding: 20px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 2px solid #ff5722;
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: 700;
+            color: #ff5722;
+            letter-spacing: 2px;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+
+        nav ul li {
+            margin-left: 20px;
+        }
+
+        nav ul li a {
+            color: #fff;
+            text-decoration: none;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        nav ul li a:hover, nav ul li a.active {
+            color: #ff5722;
+        }
+
+        /* Page/Section Management */
+        .page-section {
+            display: none;
+            padding: 60px 8%;
+            min-height: 80vh;
+        }
+
+        .page-section.active-page {
+            display: block;
+        }
+
+        /* Reusable Components */
+        .section-title {
+            text-align: center;
+            font-size: 36px;
+            color: #ff5722;
+            margin-bottom: 40px;
+            text-transform: uppercase;
+        }
+
+        .btn {
+            background-color: #ff5722;
+            color: #fff;
+            padding: 12px 30px;
+            text-decoration: none;
+            font-weight: bold;
+            border-radius: 5px;
+            display: inline-block;
+            cursor: pointer;
+            border: none;
+            transition: 0.3s;
+        }
+
+        .btn:hover {
+            background-color: #e04613;
+        }
+
+        /* 1. Home Page Styles */
+        #home {
+            height: 85vh;
+            background: linear-gradient(rgba(0,0,0,0.75), rgba(0,0,0,0.75)), url('https://images.unsplash.com/photo-1517838277536-f5f99be501cd?q=80&w=1200') no-repeat center center/cover;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 0 20px;
+        }
+
+        #home h1 {
+            font-size: 55px;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+        }
+
+        #home p {
+            font-size: 20px;
+            margin-bottom: 30px;
+            color: #ccc;
+        }
+
+        /* 2. About Page Styles */
+        .about-container {
+            display: flex;
+            gap: 40px;
+            align-items: center;
+        }
+        .about-text { flex: 1; }
+        .about-img {
+            flex: 1;
+            width: 100%;
+            border-radius: 10px;
+            border: 2px solid #ff5722;
+        }
+
+        /* 3. Services Styles */
+        .grid-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .card {
+            background-color: #1a1a1a;
+            padding: 30px;
+            border-radius: 8px;
+            text-align: center;
+            border: 1px solid #333;
+            transition: 0.3s;
+        }
+
+        .card:hover {
+            border-color: #ff5722;
+            transform: translateY(-5px);
+        }
+
+        .card h3 {
+            color: #ff5722;
+            margin-bottom: 15px;
+        }
+
+        /* 4. Membership Styles */
+        .price-card {
+            background: #1a1a1a;
+            border: 2px solid #333;
+            padding: 40px 20px;
+            text-align: center;
+            border-radius: 8px;
+        }
+        .price-card.premium {
+            border-color: #ff5722;
+            background: #222;
+        }
+        .price {
+            font-size: 40px;
+            color: #ff5722;
+            font-weight: bold;
+            margin: 20px 0;
+        }
+
+        /* 5. Schedule Table Styles */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+            background: #1a1a1a;
+        }
+        th, td {
+            border: 1px solid #333;
+            padding: 15px;
+            text-align: center;
+        }
+        th {
+            background-color: #ff5722;
+            color: white;
+        }
+
+        /* 6. Gallery Styles */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+        }
+        .gallery-grid img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            border-radius: 5px;
+            transition: 0.3s;
+        }
+        .gallery-grid img:hover {
+            transform: scale(1.03);
+        }
+
+        /* 7. Contact Form Styles */
+        .contact-form {
+            max-width: 600px;
+            margin: 0 auto;
+            background: #1a1a1a;
+            padding: 40px;
+            border-radius: 8px;
+        }
+        .form-group {
+            margin-bottom: 20px;
+        }
+        .form-group input, .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            background: #222;
+            border: 1px solid #444;
+            color: #fff;
+            border-radius: 4px;
+        }
+        .form-group input:focus, .form-group textarea:focus {
+            border-color: #ff5722;
+            outline: none;
+        }
+
+        /* Footer */
+        footer {
+            background-color: #000;
+            text-align: center;
+            padding: 20px;
+            border-top: 1px solid #222;
+            color: #888;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">OM GYM</div>
+        <nav>
+            <ul>
+                <li><a onclick="showPage('home')" id="link-home" class="active">Home</a></li>
+                <li><a onclick="showPage('about')" id="link-about">About Us</a></li>
+                <li><a onclick="showPage('services')" id="link-services">Services</a></li>
+                <li><a onclick="showPage('membership')" id="link-membership">Membership</a></li>
+                <li><a onclick="showPage('schedule')" id="link-schedule">Schedule</a></li>
+                <li><a onclick="showPage('gallery')" id="link-gallery">Gallery</a></li>
+                <li><a onclick="showPage('contact')" id="link-contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section id="home" class="page-section active-page">
+        <h1>NO PAIN, NO GAIN</h1>
+        <p>Awaken your inner strength at OM GYM. Expert trainers, premium equipment.</p>
+        <button class="btn" onclick="showPage('membership')">Get Started Now</button>
+    </section>
+
+    <section id="about" class="page-section">
+        <h2 class="section-title">About OM GYM</h2>
+        <div class="about-container">
+            <div class="about-text">
+                <h3>Our Philosophy</h3>
+                <p style="margin-bottom: 15px;">Founded with the vision of holistic fitness, OM GYM combines intense physical conditioning with mental focus. We provide a motivating environment for everyone.</p>
+                <h3>Why Choose Us?</h3>
+                <p>We feature top-tier certified personal trainers, state-of-the-art cardio and strength equipment, and custom nutrition tracking programs.</p>
+            </div>
+            <img class="about-img" src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?q=80&w=600" alt="Gym Interior">
+        </div>
+    </section>
+
+    <section id="services" class="page-section">
+        <h2 class="section-title">Our Services</h2>
+        <div class="grid-container">
+            <div class="card">
+                <h3>Weight Training</h3>
+                <p>Free weights, high-quality machines, and dedicated powerlifting platforms.</p>
+            </div>
+            <div class="card">
+                <h3>Cardio Fitness</h3>
+                <p>High-end treadmills, rowing machines, and cross-trainers.</p>
+            </div>
+            <div class="card">
+                <h3>Yoga & Meditation</h3>
+                <p>Align your mind and body with professional spiritual and physical guidance.</p>
+            </div>
+            <div class="card">
+                <h3>Personal Coaching</h3>
+                <p>One-on-one personal training sessions targeted to smash your fitness goals.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="membership" class="page-section">
+        <h2 class="section-title">Membership Plans</h2>
+        <div class="grid-container">
+            <div class="price-card">
+                <h3>Monthly Basic</h3>
+                <div class="price">$29/mo</div>
+                <p style="margin-bottom: 20px;">Gym Floor Access<br>Locker Room<br>1 Fitness Assessment</p>
+                <button class="btn" onclick="showPage('contact')">Select Plan</button>
+            </div>
+            <div class="price-card premium">
+                <h3>Standard Annual</h3>
+                <div class="price">$19/mo</div>
+                <p style="margin-bottom: 20px;">24/7 Gym Access<br>All Group Classes<br>Free Diet Plan</p>
+                <button class="btn" onclick="showPage('contact')">Select Plan</button>
+            </div>
+            <div class="price-card">
+                <h3>VIP Ultimate</h3>
+                <div class="price">$49/mo</div>
+                <p style="margin-bottom: 20px;">Unlimited Personal Training<br>Sauna Access<br>Complimentary Shakes</p>
+                <button class="btn" onclick="showPage('contact')">Select Plan</button>
+            </div>
+        </div>
+    </section>
+
+    <section id="schedule" class="page-section">
+        <h2 class="section-title">Batch Timings</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>Time Slots</th>
+                    <th>Mon - Wed</th>
+                    <th>Thu - Sat</th>
+                    <th>Sunday</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>06:00 AM - 09:00 AM</td>
+                    <td>Morning Cardio Kick</td>
+                    <td>Heavy Weight Lifting</td>
+                    <td>Yoga & Stretching</td>
+                </tr>
+                <tr>
+                    <td>09:00 AM - 12:00 PM</td>
+                    <td>Open Gym Session</td>
+                    <td>Open Gym Session</td>
+                    <td>Closed</td>
+                </tr>
+                <tr>
+                    <td>04:00 PM - 09:00 PM</td>
+                    <td>Crossfit & HIIT</td>
+                    <td>Bodybuilding Special</td>
+                    <td>Closed</td>
+                </tr>
+            </tbody>
+        </table>
+    </section>
+
+    <section id="gallery" class="page-section">
+        <h2 class="section-title">Our Gym Gallery</h2>
+        <div class="gallery-grid">
+            <img src="https://images.unsplash.com/photo-1540206276907-fbd62d930a7d?q=80&w=400" alt="Gym 1">
+            <img src="https://images.unsplash.com/photo-1517838277536-f5f99be501cd?q=80&w=400" alt="Gym 2">
+            <img src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?q=80&w=400" alt="Gym 3">
+            <img src="https://images.unsplash.com/photo-1593079831268-3381b0db4a77?q=80&w=400" alt="Gym 4">
+        </div>
+    </section>
+
+    <section id="contact" class="page-section">
+        <h2 class="section-title">Contact Us</h2>
+        <div class="contact-form">
+            <form onsubmit="event.preventDefault(); alert('Message sent successfully!');">
+                <div class="form-group">
+                    <input type="text" placeholder="Your Full Name" required>
+                </div>
+                <div class="form-group">
+                    <input type="email" placeholder="Your Email Address" required>
+                </div>
+                <div class="form-group">
+                    <textarea rows="5" placeholder="Your Message / Query" required></textarea>
+                </div>
+                <button type="submit" class="btn" style="width: 100%;">Send Message</button>
+            </form>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 OM GYM. All Rights Reserved.</p>
+    </footer>
+
+    <script>
+        function showPage(pageId) {
+            const sections = document.querySelectorAll('.page-section');
+            sections.forEach(section => {
+                section.classList.remove('active-page');
+            });
+
+            const navLinks = document.querySelectorAll('nav ul li a');
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+            });
+
+            document.getElementById(pageId).classList.add('active-page');
+            document.getElementById('link-' + pageId).classList.add('active');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+    </script>
+</body>
+</html>
